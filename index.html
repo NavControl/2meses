@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2 Meses de Amor 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #fce4ec, #f8bbd0, #e1bee7);
+            background-attachment: fixed;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        /* ===== FONDO DE CORAZONES Y PÉTALOS ===== */
+        #hearts-container, #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -80px;
+            font-size: 1.8rem;
+            opacity: 0.7;
+            animation: floatHeart linear infinite;
+            user-select: none;
+            filter: drop-shadow(0 4px 10px rgba(233, 30, 99, 0.2));
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(0deg) scale(0.6); opacity: 0.2; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(-110vh) rotate(720deg) scale(1.2); opacity: 0; }
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.6;
+            animation: fallPetal linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fallPetal {
+            0% { transform: translateY(-20px) rotate(0deg) scale(0.5); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg) scale(1.2); opacity: 0.1; }
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 30px 25px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.01);
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #880e4f;
+            text-shadow: 0 4px 20px rgba(233, 30, 99, 0.3);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .song-title {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #6a1b4d;
+            margin-bottom: 20px;
+            border-top: 2px dashed rgba(136, 14, 79, 0.2);
+            padding-top: 12px;
+            font-style: italic;
+        }
+
+        /* ===== CARRUSEL DE FOTOS ===== */
+        .photo-carousel {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(136, 14, 79, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            aspect-ratio: 1 / 1;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .photo-carousel img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            border-radius: 20px;
+        }
+
+        .photo-carousel img.active {
+            opacity: 1;
+        }
+
+        .photo-carousel .foto-indicador {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 5;
+        }
+
+        .photo-carousel .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transition: background 0.3s;
+            border: 1px solid rgba(136,14,79,0.3);
+            cursor: pointer;
+        }
+
+        .photo-carousel .dot.active {
+            background: #880e4f;
+            transform: scale(1.2);
+        }
+
+        /* ===== FRASES ===== */
+        .frase-container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 30px;
+            padding: 20px 15px;
+            margin: 15px 0 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #fraseActual {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #3e1a2b;
+            line-height: 1.7;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            font-style: italic;
+        }
+
+        #fraseActual.visible {
+            opacity: 1;
+        }
+
+        /* ===== BOTÓN SORPRESA ===== */
+        .surprise-btn {
+            background: linear-gradient(135deg, #f06292, #ec407a);
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(233, 30, 99, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 5px;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 18px 40px rgba(233, 30, 99, 0.4);
+            background: linear-gradient(135deg, #ec407a, #d81b60);
+        }
+
+        /* ===== MODAL SORPRESA ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #fce4ec, #f8bbd0);
+            border-radius: 40px;
+            padding: 35px 25px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: fallFlower linear infinite;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        @keyframes fallFlower {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(400px) rotate(360deg); opacity: 0.2; }
+        }
+
+        .modal-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: #880e4f;
+            margin-bottom: 10px;
+        }
+
+        .modal-content .poem {
+            font-size: 1.1rem;
+            color: #4a1a2c;
+            margin: 20px 0;
+            line-height: 1.9;
+            font-style: italic;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 20px;
+            border-radius: 20px;
+            border-left: 4px solid #880e4f;
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .modal-content .poem p {
+            margin-bottom: 10px;
+        }
+        .modal-content .poem .author {
+            text-align: right;
+            font-weight: 600;
+            font-style: normal;
+            color: #6a1b4d;
+        }
+
+        .modal-close {
+            background: #880e4f;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(136, 14, 79, 0.3);
+            margin-top: 10px;
+        }
+
+        .modal-close:hover {
+            background: #6a1b4d;
+            transform: scale(1.05);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            .title { font-size: 2.8rem; }
+            .container { padding: 20px 15px; }
+            #fraseActual { font-size: 1.1rem; }
+            .frase-container { min-height: 80px; padding: 15px; }
+            .photo-carousel { max-width: 220px; }
+            .modal-content h2 { font-size: 2.2rem; }
+            .modal-content .poem { font-size: 1rem; max-height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corazones flotantes -->
+    <div id="hearts-container"></div>
+    <!-- Pétalos -->
+    <div id="petals-container"></div>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+        <h1 class="title">💗 2 Meses 💗</h1>
+        <div class="song-title">Te diria te amo pero mejor te dedico...💗</div>
+        <div class="song-title">🎵 Summertime Sadness — Lana Del Rey</div>
+
+        <!-- Carrusel de fotos con tus imágenes locales -->
+        <div class="photo-carousel" id="carousel">
+            <!-- Las imágenes se generarán con JS -->
+            <div class="foto-indicador" id="indicadores"></div>
+        </div>
+
+        <!-- Espacio para las frases -->
+        <div class="frase-container">
+            <div id="fraseActual">💕</div>
+        </div>
+
+        <!-- Botón sorpresa -->
+        <button class="surprise-btn" id="surpriseBtn">✨ Te amo mi Mar💗 ✨</button>
+    </div>
+
+    <!-- Modal sorpresa -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="modalContent">
+            <h2>🌹 Para ti 🌹</h2>
+            <div class="poem">
+                <p>"No te amo como si fueras rosa de sal, topacio<br>
+                o flecha de claveles que propagan el fuego:<br>
+                te amo como se aman ciertas cosas oscuras,<br>
+                secretamente, entre la sombra y el alma."</p>
+                <p>"Te amo como la planta que no florece y lleva<br>
+                dentro de sí, escondida, la luz de aquellas flores,<br>
+                y gracias a tu amor vive oscuro en mi cuerpo<br>
+                el apretado aroma que ascendió de la tierra."</p>
+                <p>"Te amo sin saber cómo, ni cuándo, ni de dónde,<br>
+                te amo directamente sin problemas ni orgullo:<br>
+                así te amo porque no sé amar de otra manera,</p>
+                <p>sino así de este modo en que no soy ni eres,<br>
+                tan cerca que tu mano sobre mi pecho es mía,<br>
+                tan cerca que se cierran tus ojos con mi sueño."</p>
+                <div class="author">— Pablo Neruda (Soneto XVII)</div>
+            </div>
+            <button class="modal-close" id="modalClose">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. CORAZONES Y PÉTALOS
+        // ============================================================
+        const heartsContainer = document.getElementById('hearts-container');
+        const petalsContainer = document.getElementById('petals-container');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💖', '💗', '💝', '💘', '💕', '♥️'][Math.floor(Math.random() * 7)];
+            heart.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.opacity = 0.3 + Math.random() * 0.5;
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 20000);
+        }
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            const petalEmojis = ['🌸', '🌷', '🌹', '🌺', '🌻', '🌼'];
+            petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+            petal.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (10 + Math.random() * 15) + 's';
+            petal.style.animationDelay = Math.random() * 8 + 's';
+            petal.style.opacity = 0.2 + Math.random() * 0.4;
+            petalsContainer.appendChild(petal);
+            setTimeout(() => petal.remove(), 25000);
+        }
+
+        setInterval(createHeart, 400);
+        setInterval(createPetal, 600);
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 200);
+            setTimeout(createPetal, i * 150);
+        }
+
+        // ============================================================
+        // 2. CARRUSEL DE FOTOS (CON TUS IMÁGENES LOCALES)
+        // ============================================================
+        // LISTA DE TUS IMÁGENES (¡cambia los nombres si es necesario!)
+        const misImagenes = [
+            'rojo.jpeg',
+            'uff.jpeg',
+            'aww.jpeg',
+            'uno.jpeg',
+            '2.jpeg'
+        ];
+
+        const carousel = document.getElementById('carousel');
+        const indicadores = document.getElementById('indicadores');
+        let fotos = [];
+        let indiceActual = 0;
+
+        // Crear elementos img para cada imagen
+        misImagenes.forEach((src, idx) => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Foto ' + (idx+1);
+            if (idx === 0) img.classList.add('active');
+            
+            // Manejar error de carga (para depuración)
+            img.onerror = function() {
+                console.warn('⚠️ No se pudo cargar la imagen:', src);
+                // Opcional: mostrar un texto o emoji de placeholder
+                this.style.display = 'none';
+                // Podrías mostrar un mensaje en la consola o en la interfaz
+            };
+            
+            carousel.appendChild(img);
+            fotos.push(img);
+
+            // Crear punto indicador
+            const dot = document.createElement('span');
+            dot.className = 'dot' + (idx === 0 ? ' active' : '');
+            dot.dataset.index = idx;
+            indicadores.appendChild(dot);
+        });
+
+        // Función para cambiar foto
+        function cambiarFoto(index) {
+            fotos.forEach((img, i) => {
+                img.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            indiceActual = index;
+        }
+
+        // Cambio automático cada 5 segundos
+        setInterval(() => {
+            const siguiente = (indiceActual + 1) % fotos.length;
+            cambiarFoto(siguiente);
+        }, 5000);
+
+        // Al hacer clic en un dot, cambiar manualmente
+        document.querySelectorAll('.dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.dataset.index);
+                cambiarFoto(idx);
+            });
+        });
+
+        // ============================================================
+        // 3. FRASES ALEATORIAS (YA LAS TIENES, SOLO LAS USAMOS)
+        // ============================================================
+const frases = [
+    "Nesecito mas fotos tuyas 💖",
+    "Eres la luz de mis días 💖",
+    "Cada segundo a tu lado es un tesoro ✨",
+    "Tu sonrisa es mi lugar favorito 😊",
+    "Me haces sentir en casa 🏡",
+    "Eres mi persona favorita en todo el universo 🌌",
+    "Gracias por existir y por llegar a mi vida 💕",
+    "Contigo el tiempo vuela y el amor crece 🌱",
+    "Eres la mejor decisión que he tomado 🥰",
+    "Tu voz es mi canción favorita 🎶",
+    "Eres mi sueño hecho realidad 🌙",
+    "Te amo más que ayer, pero menos que mañana 💗",
+    "Eres mi razón para sonreír cada día 🌞",
+    "Tu abrazo es mi refugio seguro 🤗",
+    "Eres arte, poesía y magia 🎨",
+    "Gracias por elegirme cada día 💘",
+    "Eres mi felicidad más pura 🥹",
+    "Contigo todo es mejor, siempre 🌷",
+    "Eres mi persona, mi lugar, mi todo 💝",
+    "Te llevo en el corazón y en cada pensamiento 💌",
+
+    // 💗 Frases profundamente románticas
+    "Si pudiera elegir de nuevo, te elegiría a ti una y mil veces ❤️",
+    "No sabía que podía amar tanto hasta que llegaste tú 🥹",
+    "Mi lugar favorito siempre será donde estés tú 💕",
+    "No necesito un mundo perfecto, solo necesito un mundo donde estés tú 🌎❤️",
+    "Desde que llegaste, mis días tienen un motivo más para ser bonitos 🌸",
+    "Eres ese pedacito de cielo que la vida decidió regalarme ☁️💖",
+    "Mi corazón tiene tu nombre escrito en cada latido 💓",
+    "Te elegiría incluso en todas las vidas posibles ♾️❤️",
+    "No eres parte de mi vida, eres una parte de mi corazón 💗",
+    "Amarte se ha convertido en mi cosa favorita 🥰",
+    "Eres mi casualidad favorita y mi destino más bonito ✨",
+    "Mi mayor suerte fue coincidir contigo 🍀💕",
+    "No quiero un amor perfecto, quiero un amor como el nuestro ❤️",
+    "Eres mi pensamiento favorito antes de dormir 🌙",
+    "Y también mi primer pensamiento al despertar ☀️💗",
+    "Si el amor tuviera un nombre, para mí tendría el tuyo 💘",
+    "Tú haces que mi corazón sonría incluso cuando no estás cerca 🥹",
+    "Mi corazón encontró su hogar cuando te encontró a ti 🏡❤️",
+    "Eres la historia que quiero seguir escribiendo todos los días 📖💖",
+
+    // 🥹 Para hacerla suspirar
+    "Ojalá pudieras verte con mis ojos para que entendieras lo increíble que eres 🥹",
+    "A veces me quedo pensando en lo afortunado que soy de tenerte 💕",
+    "No sabes cuántas veces sonrío mirando nuestros mensajes 📱❤️",
+    "Hay días en los que simplemente agradezco que existas 🌷",
+    "Tu existencia hace que mi mundo sea mucho más bonito 🌎💗",
+    "Nunca dudes de lo importante que eres para mí 🥺❤️",
+    "Eres de esas personas que llegan y cambian una vida para siempre ✨",
+    "Gracias por hacerme sentir amado de una manera tan bonita 💕",
+    "Gracias por cada palabra, cada detalle y cada momento contigo 💌",
+    "Aunque no siempre encuentre las palabras, mi corazón siempre sabe cuánto te ama ❤️",
+    "Eres mi pensamiento recurrente y mi sonrisa involuntaria 😊💗",
+    "Cuando pienso en mi futuro, inevitablemente apareces tú 🌅❤️",
+    "Quiero seguir coleccionando recuerdos contigo 📸💕",
+    "Quiero que algún día podamos mirar atrás y decir: valió la pena cada segundo 🥹",
+    "Si pudiera detener un momento, sería uno en el que estuviera abrazándote 🤗❤️",
+
+    // 🌌 Amor y universo
+    "Entre millones de personas, mi corazón encontró exactamente a la persona que quería 🌌💖",
+    "Si el universo tuviera una razón para existir, para mí sería llevarme hasta ti ✨",
+    "Eres mi estrella favorita en un universo lleno de ellas ⭐❤️",
+    "Nuestro amor es mi pequeño universo 🌌💕",
+    "Si pudiera pedirle un deseo a cada estrella, pediría seguir contigo ✨",
+    "En cualquier universo, en cualquier vida, volvería a buscarte 💫❤️",
+    "Tú eres mi constelación favorita 🌟",
+    "Mi universo se siente completo cuando estás tú 🌌💗",
+    "Entre infinitas posibilidades, me encanta que la vida nos haya encontrado ❤️",
+    "Si el amor pudiera viajar por las estrellas, el mío llegaría hasta ti 🌠💖",
+
+    // 💞 Para hablar de ustedes
+    "Me encanta la historia que estamos construyendo juntos 📖❤️",
+    "Cada recuerdo contigo se convierte en uno de mis favoritos 💕",
+    "Lo nuestro es algo que quiero cuidar todos los días 🌷",
+    "Quiero seguir creciendo contigo y aprendiendo a amarte cada día más 🌱❤️",
+    "Me encanta saber que somos nosotros contra el mundo 🫶",
+    "No importa cuánto tiempo pase, quiero seguir enamorándome de ti 💘",
+    "Quiero ser esa persona que siempre te haga sentir querida y especial 💗",
+    "Quiero estar en tus días buenos y abrazarte aún más fuerte en los difíciles 🤗❤️",
+    "Quiero celebrar tus alegrías como si fueran mías 🎉💕",
+    "Quiero acompañarte en cada sueño que tengas 🌟",
+    "Quiero que siempre recuerdes que tienes a alguien que cree muchísimo en ti ❤️",
+    "Lo que más deseo es seguir escribiendo capítulos contigo 📖💖",
+    "Nuestro amor merece miles de historias y millones de recuerdos 🥹❤️",
+
+    // 💌 Amor a distancia
+    "Aunque estés lejos, nunca estás lejos de mi corazón ❤️",
+    "La distancia puede separar nuestras manos, pero jamás nuestros corazones 💕",
+    "Cada kilómetro entre nosotros solo me recuerda cuánto quiero abrazarte 🥹",
+    "Ojalá pudiera aparecer a tu lado cada vez que te extraño ✨",
+    "Te extraño más de lo que algunas veces puedo explicar 💗",
+    "Cada día que pasa es un día menos para volver a abrazarte 🤗❤️",
+    "La distancia solo hace que valore todavía más cada momento contigo 🌎💕",
+    "Aunque no pueda tenerte cerca, siempre te siento conmigo ❤️",
+    "Mi corazón no entiende de kilómetros, solo sabe que te ama 💓",
+    "Algún día la distancia será solo un recuerdo y estaremos juntos 🥹🌅",
+
+    // 🌹 Frases bonitas
+    "Eres más bonita que cualquier atardecer 🌅❤️",
+    "Tu sonrisa podría iluminar hasta mis días más oscuros ✨",
+    "Tus ojos tienen algo que hace que me olvide de todo 👀💗",
+    "Tu forma de ser es una de las cosas que más amo de ti 🥰",
+    "Me encanta cada pequeño detalle que te hace ser tú 🌷",
+    "No cambiaría nada de ti, porque amo la persona que eres ❤️",
+    "Eres preciosa por fuera, pero muchísimo más por dentro 💕",
+    "Tu forma de querer es uno de mis regalos favoritos 🎁❤️",
+    "Admiro muchísimo la persona que eres 🥹",
+    "Cada día encuentro una razón nueva para enamorarme de ti 💘",
+
+    // 🫶 Promesas bonitas
+    "Prometo cuidar este amor con todo mi corazón ❤️",
+    "Prometo seguir eligiéndote incluso en los días difíciles 🫶",
+    "Prometo escucharte cuando necesites hablar 💕",
+    "Prometo celebrar cada pequeño logro contigo 🎉❤️",
+    "Prometo recordarte siempre lo especial que eres para mí 💗",
+    "Prometo hacer todo lo posible para verte sonreír 😊",
+    "Prometo estar a tu lado en cada aventura que la vida nos tenga preparada 🌎❤️",
+    "Prometo nunca dejar de demostrarte cuánto te amo 💕",
+    "Prometo cuidar cada recuerdo que construyamos juntos 📸",
+    "Prometo seguir soñando contigo y por nosotros 🌙❤️",
+
+    // 💖 Cortitas para que aparezcan muchas
+    "Eres mi niña bonita 💗",
+    "Te amo muchísimo ❤️",
+    "Eres mi todo 🥹",
+    "Mi corazón es tuyo 💘",
+    "Siempre tú 💕",
+    "Tú y yo, siempre 🫶",
+    "Mi lugar seguro eres tú 🏡",
+    "Mi felicidad tiene tu sonrisa 😊",
+    "Eres mi amor bonito 🌷",
+    "Eres mi persona favorita 💖",
+    "Te elegiría siempre ❤️",
+    "Eres mi sueño favorito 🌙",
+    "Me haces muy feliz 🥹",
+    "Gracias por tanto amor 💕",
+    "Te pienso más de lo que imaginas 💭❤️",
+    "Te extraño muchísimo 🥺",
+    "Quiero abrazarte ahora mismo 🤗",
+    "Mi corazón late por ti 💓",
+    "Eres mi estrella favorita ⭐",
+    "Eres mi universo 🌌",
+
+    // 💍 Pensando en el futuro
+    "Quiero vivir muchísimas aventuras contigo 🌎❤️",
+    "Quiero conocer nuevos lugares tomados de la mano contigo 🤝💕",
+    "Quiero llenar nuestra vida de recuerdos bonitos 📸",
+    "Quiero verte cumplir todos tus sueños y estar ahí para celebrarlos contigo 🎓✨",
+    "Quiero seguir descubriendo cada parte de ti con el paso de los años 💗",
+    "Quiero que nuestro amor siga creciendo con nosotros 🌱❤️",
+    "Quiero muchos amaneceres y atardeceres a tu lado 🌅💕",
+    "Quiero más abrazos, más risas y más momentos contigo 🥹",
+    "Quiero que algún día tengamos una historia que contemos con una sonrisa ❤️",
+    "Quiero que seas parte de muchísimos de mis mañanas, tardes y noches 🌙💖",
+
+    // ❤️ Para terminar fuerte
+    "Te amo por quien eres, por quien fui contigo y por quien seremos juntos ❤️",
+    "No sé qué hice para merecerte, pero agradezco todos los días haberte encontrado 🥹",
+    "Eres uno de los regalos más bonitos que la vida me ha dado 🎁💗",
+    "Si mi corazón pudiera hablar, probablemente solo diría tu nombre ❤️",
+    "Te amo en mis días buenos, en mis días malos y en todos los que vendrán 💕",
+    "Gracias por convertir una parte de mi vida en algo tan bonito 🌷",
+    "No quiero imaginar mi historia sin ese capítulo en el que apareciste tú 📖❤️",
+    "Mi amor por ti no cabe en una frase, pero cabe perfectamente en cada latido de mi corazón 💓",
+    "Si algún día olvidas cuánto te amo, vuelve aquí y deja que estas palabras te lo recuerden 💌",
+    "Y si tuviera que elegir una sola frase para ti sería: te elegiría siempre, mi amor ❤️♾️"
+];
+        // Nota: he recortado la lista por legibilidad, pero en tu código
+        // tienes todas las frases. Las mantendrás en tu archivo final.
+
+        let frasesDisponibles = [...frases];
+        const fraseElem = document.getElementById('fraseActual');
+        let intervaloFrases = null;
+
+        function mostrarFraseAleatoria() {
+            if (frasesDisponibles.length === 0) {
+                frasesDisponibles = [...frases];
+            }
+            const randomIndex = Math.floor(Math.random() * frasesDisponibles.length);
+            const frase = frasesDisponibles.splice(randomIndex, 1)[0];
+            fraseElem.classList.remove('visible');
+            setTimeout(() => {
+                fraseElem.textContent = frase;
+                fraseElem.classList.add('visible');
+            }, 300);
+        }
+
+        function iniciarFrases() {
+            mostrarFraseAleatoria();
+            intervaloFrases = setInterval(mostrarFraseAleatoria, 6000);
+        }
+
+        // ============================================================
+        // 4. MÚSICA AUTOMÁTICA
+        // ============================================================
+        const audio = new Audio('mor.mp3');
+        audio.loop = false;
+        audio.volume = 0.6;
+        let audioStarted = false;
+
+        function iniciarMusica() {
+            if (!audioStarted) {
+                audio.play()
+                    .then(() => {
+                        audioStarted = true;
+                        console.log('🎵 Música iniciada');
+                        iniciarFrases();
+                    })
+                    .catch(() => {
+                        document.body.addEventListener('click', function clickHandler() {
+                            if (!audioStarted) iniciarMusica();
+                            document.body.removeEventListener('click', clickHandler);
+                        }, { once: true });
+                    });
+            }
+        }
+
+        window.addEventListener('load', iniciarMusica);
+        document.body.addEventListener('click', () => {
+            if (!audioStarted) iniciarMusica();
+        });
+
+        // ============================================================
+        // 5. SORPRESA (MODAL)
+        // ============================================================
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalContent = document.getElementById('modalContent');
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            const flowers = ['🌸', '🌷', '🌹', '🌺', '🌻', '🌼', '💐'];
+            flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 90 + '%';
+            flower.style.fontSize = 1.5 + Math.random() * 2 + 'rem';
+            flower.style.animationDuration = 4 + Math.random() * 6 + 's';
+            flower.style.animationDelay = Math.random() * 2 + 's';
+            modalContent.appendChild(flower);
+            setTimeout(() => flower.remove(), 10000);
+        }
+
+        let flowerInterval;
+
+        function startFlowers() {
+            for (let i = 0; i < 12; i++) setTimeout(createFlower, i * 250);
+            flowerInterval = setInterval(createFlower, 600);
+        }
+
+        function stopFlowers() {
+            clearInterval(flowerInterval);
+            document.querySelectorAll('.flower').forEach(el => el.remove());
+        }
+
+        surpriseBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            modalOverlay.classList.add('active');
+            startFlowers();
+            for (let i = 0; i < 10; i++) setTimeout(createHeart, i * 100);
+        });
+
+        modalClose.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+            stopFlowers();
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+                stopFlowers();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                modalOverlay.classList.remove('active');
+                stopFlowers();
+            }
+        });
+
+        console.log('💖 ¡Felices 2 meses, amor! 💖');
+        console.log('📸 Tus imágenes:', misImagenes.join(', '));
+        console.log('📁 Asegúrate de que los archivos estén en la misma carpeta.');
+    </script>
+</body>
+</html>
